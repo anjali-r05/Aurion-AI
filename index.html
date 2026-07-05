@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurion AI – Civic Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader">Initializing Aurion AI…</div>
+    </div>
+
+    <div id="appRoot" class="app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">🛰️ Aurion AI</div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+                <a href="#" class="nav-item" data-section="complaints">Complaints</a>
+                <a href="#" class="nav-item" data-section="analytics">Analytics</a>
+                <a href="#" class="nav-item" data-section="heatmap">Heatmap</a>
+                <a href="#" class="nav-item" data-section="assistant">AI Assistant</a>
+                <a href="#" class="nav-item" data-section="settings">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main area -->
+        <div class="main">
+            <!-- Top navbar -->
+            <header class="topbar">
+                <div class="menu-btn ripple" id="menuBtn">&#9776;</div>
+                <div class="search">
+                    <input type="text" id="searchInput" placeholder="Search…" />
+                </div>
+                <div class="status-indicator">
+                    <span class="pulse"></span> Live
+                </div>
+                <div class="notifications">
+                    <span class="bell" id="bellIcon">🔔</span>
+                </div>
+                <div class="profile">
+                    <img src="https://via.placeholder.com/32" alt="Profile" />
+                </div>
+            </header>
+
+            <!-- Content sections -->
+            <main class="content" id="contentArea">
+                <!-- Dashboard -->
+                <section class="section dashboard-section" id="dashboardSection">
+                    <!-- KPI cards -->
+                    <div class="kpi-section">
+                        <div class="kpi-card" data-key="totalComplaints">
+                            <h3>Total Complaints</h3>
+                            <p class="kpi-value" data-value="0">0</p>
+                        </div>
+                        <div class="kpi-card" data-key="pendingCases">
+                            <h3>Pending Cases</h3>
+                            <p class="kpi-value" data-value="0">0</p>
+                        </div>
+                        <div class="kpi-card" data-key="criticalIssues">
+                            <h3>Critical Issues</h3>
+                            <p class="kpi-value" data-value="0">0</p>
+                        </div>
+                        <div class="kpi-card" data-key="resolvedCases">
+                            <h3>Resolved Cases</h3>
+                            <p class="kpi-value" data-value="0">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Activity feed -->
+                    <div class="activity-section">
+                        <h2>Live Activity Feed</h2>
+                        <ul class="activity-feed" id="activityFeed"></ul>
+                    </div>
+
+                    <!-- Analytics -->
+                    <div class="analytics-section">
+                        <h2>Analytics</h2>
+                        <div class="charts">
+                            <div class="bar-chart" id="barChart"></div>
+                            <div class="pie-chart" id="pieChart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Heatmap -->
+                    <div class="heatmap-section">
+                        <h2>Heatmap</h2>
+                        <div class="heatmap" id="heatmapGrid"></div>
+                    </div>
+                </section>
+
+                <!-- Complaints table -->
+                <section class="section table-section hidden" id="complaintsSection">
+                    <h2>Complaints</h2>
+                    <div class="table-controls">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="critical">Critical</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="resolved">Resolved</button>
+                    </div>
+                    <table class="complaint-table" id="complaintTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <!-- AI Assistant -->
+                <section class="section assistant-section hidden" id="assistantSection">
+                    <h2>AI Assistant</h2>
+                    <div class="chat-panel" id="chatPanel">
+                        <div class="messages" id="chatMessages"></div>
+                        <div class="input-area">
+                            <input type="text" id="chatInput" placeholder="Ask Aurion…" />
+                            <button id="sendBtn">Send</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings (placeholder) -->
+                <section class="section settings-section hidden" id="settingsSection">
+                    <h2>Settings</h2>
+                    <p>Coming soon…</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
